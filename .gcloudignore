@@ -1,0 +1,25 @@
+# Files NOT uploaded to Cloud Build when running `gcloud run deploy --source .`
+# (Cloud Build runs the Dockerfile, which does `npm install` + `npm run build`,
+#  so node_modules / dist are rebuilt in the container and don't need uploading.)
+
+.git
+.gitignore
+node_modules
+dist
+
+# Local env / secrets — never upload
+.env
+.env.local
+.env.*.local
+
+# Build artifacts & docs not needed for the image
+geo-strategic-hub-v3-blue.zip
+screenshot.png
+README.md
+docs/
+
+# One-off scripts / tests
+check.mjs
+testApi.mjs
+test-search.ts
+test-search2.ts
